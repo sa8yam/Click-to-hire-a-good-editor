@@ -1,0 +1,182 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title">sa8yam | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --accent-color: #3b82f6;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 p-5 flex justify-between items-center bg-slate-900/80 backdrop-blur-md">
+        <h1 id="nav-brand" class="text-xl font-bold tracking-wider uppercase text-blue-500">sa8yam</h1>
+        <div class="space-x-4">
+            <a href="#work" class="hover:text-blue-400">Work</a>
+            <a href="#contact" class="hover:text-blue-400">Contact</a>
+            <button onclick="toggleSettingsModal()" class="bg-blue-600 px-4 py-2 rounded text-sm font-semibold">Settings</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-20 text-center max-w-4xl mx-auto px-4">
+        <h2 id="hero-title" class="text-5xl font-extrabold mb-4">Elevate Your Content.</h2>
+        <p id="hero-subtitle" class="text-slate-400 text-lg mb-8">Professional short-form editing, high-retention reels, and promotional strategy tailored to grow your brand.</p>
+        <a href="#contact" id="hero-btn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-8 rounded-full transition duration-300 inline-block">Discuss on WhatsApp</a>
+    </header>
+
+    <!-- Portfolio Section -->
+    <section id="work" class="max-w-6xl mx-auto py-16 px-4">
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-3xl font-bold">Latest Work</h3>
+            <button onclick="toggleAddModal()" class="border border-white/20 hover:bg-white/10 px-4 py-2 rounded text-sm">+ Add Work</button>
+        </div>
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Dynamic project cards inject here -->
+        </div>
+    </section>
+
+    <!-- Contact & Action Section -->
+    <section id="contact" class="bg-slate-900/50 py-20 px-4 text-center">
+        <h3 class="text-3xl font-bold mb-4">Let's Create Together</h3>
+        <p class="text-slate-400 mb-8 max-w-md mx-auto">Ready to scale your content? Reach out directly via your preferred channel.</p>
+        <div class="space-x-4">
+            <a id="whatsapp-link" href="https://wa.me/7549275446" class="bg-emerald-600 hover:bg-emerald-500 px-6 py-3 rounded font-semibold inline-block">WhatsApp</a>
+            <a id="email-link" href="mailto:satyamsoham0@gmail.com" class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded font-semibold inline-block">Email</a>
+            <a id="insta-link" href="https://instagram.com/sa8yam_" class="bg-pink-600 hover:bg-pink-500 px-6 py-3 rounded font-semibold inline-block">Instagram</a>
+        </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-800 p-6 rounded-lg w-full max-w-md space-y-4">
+            <h3 class="text-xl font-bold">Site Settings</h3>
+            <div>
+                <label class="block text-sm mb-1">Brand Name</label>
+                <input type="text" id="input-brand" class="w-full bg-slate-900 p-2 rounded border border-white/10" value="sa8yam">
+            </div>
+            <div>
+                <label class="block text-sm mb-1">WhatsApp Number</label>
+                <input type="text" id="input-whatsapp" class="w-full bg-slate-900 p-2 rounded border border-white/10" value="7549275446">
+            </div>
+            <div>
+                <label class="block text-sm mb-1">Email</label>
+                <input type="email" id="input-email" class="w-full bg-slate-900 p-2 rounded border border-white/10" value="satyamsoham0@gmail.com">
+            </div>
+            <div>
+                <label class="block text-sm mb-1">Instagram Handle</label>
+                <input type="text" id="input-insta" class="w-full bg-slate-900 p-2 rounded border border-white/10" value="sa8yam_">
+            </div>
+            <div class="flex justify-end space-x-2 pt-4">
+                <button onclick="toggleSettingsModal()" class="px-4 py-2 bg-slate-700 rounded">Cancel</button>
+                <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 rounded">Save & Reload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Work Modal -->
+    <div id="work-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-800 p-6 rounded-lg w-full max-w-md space-y-4">
+            <h3 class="text-xl font-bold">Add New Work</h3>
+            <div>
+                <label class="block text-sm mb-1">Project Title</label>
+                <input type="text" id="work-title" class="w-full bg-slate-900 p-2 rounded border border-white/10" placeholder="e.g. High-Retention Finance Reel">
+            </div>
+            <div>
+                <label class="block text-sm mb-1">Video / Preview URL</label>
+                <input type="url" id="work-url" class="w-full bg-slate-900 p-2 rounded border border-white/10" placeholder="https://youtube.com/shorts/... or image URL">
+            </div>
+            <div>
+                <label class="block text-sm mb-1">Description</label>
+                <textarea id="work-desc" class="w-full bg-slate-900 p-2 rounded border border-white/10" rows="3" placeholder="Briefly describe the edit..."></textarea>
+            </div>
+            <div class="flex justify-end space-x-2 pt-4">
+                <button onclick="toggleAddModal()" class="px-4 py-2 bg-slate-700 rounded">Cancel</button>
+                <button onclick="addProject()" class="px-4 py-2 bg-blue-600 rounded">Add to Portfolio</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let settings = JSON.parse(localStorage.getItem('sa8yam-settings')) || {
+            brandName: 'sa8yam',
+            whatsapp: '7549275446',
+            email: 'satyamsoham0@gmail.com',
+            insta: 'sa8yam_'
+        };
+
+        let projects = JSON.parse(localStorage.getItem('sa8yam-projects')) || [
+            {
+                title: "Viral Tech Promo Reel",
+                url: "#",
+                desc: "High-paced cuts, custom SFX, and localized subtitle retention."
+            }
+        ];
+
+        // Apply visual settings
+        document.getElementById('nav-brand').innerText = settings.brandName;
+        document.getElementById('hero-btn').href = `https://wa.me/${settings.whatsapp}?text=Hey%20${settings.brandName},%20I'd%20love%20to%20discuss%20a%20project.`;
+        document.getElementById('whatsapp-link').href = `https://wa.me/${settings.whatsapp}`;
+        document.getElementById('email-link').href = `mailto:${settings.email}`;
+        document.getElementById('insta-link').href = `https://instagram.com/${settings.insta}`;
+
+        function toggleSettingsModal() {
+            document.getElementById('settings-modal').classList.toggle('flex');
+            document.getElementById('settings-modal').classList.toggle('hidden');
+        }
+
+        function toggleAddModal() {
+            document.getElementById('work-modal').classList.toggle('flex');
+            document.getElementById('work-modal').classList.toggle('hidden');
+        }
+
+        function saveSettings() {
+            settings.brandName = document.getElementById('input-brand').value;
+            settings.whatsapp = document.getElementById('input-whatsapp').value;
+            settings.email = document.getElementById('input-email').value;
+            settings.insta = document.getElementById('input-insta').value;
+            localStorage.setItem('sa8yam-settings', JSON.stringify(settings));
+            location.reload();
+        }
+
+        function addProject() {
+            const title = document.getElementById('work-title').value;
+            const url = document.getElementById('work-url').value;
+            const desc = document.getElementById('work-desc').value;
+
+            if(title) {
+                projects.unshift({ title, url, desc });
+                localStorage.setItem('sa8yam-projects', JSON.stringify(projects));
+                renderProjects();
+                toggleAddModal();
+            }
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('portfolio-grid');
+            grid.innerHTML = projects.map(p => `
+                <div class="bg-slate-900 rounded-lg overflow-hidden border border-white/10 p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-slate-800 h-48 mb-4 flex items-center justify-center rounded text-slate-500 font-semibold">
+                            Video Placeholder
+                        </div>
+                        <h4 class="text-lg font-bold mb-1">${p.title}</h4>
+                        <p class="text-slate-400 text-sm mb-4">${p.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderProjects();
+    </script>
+</body>
+</html>
